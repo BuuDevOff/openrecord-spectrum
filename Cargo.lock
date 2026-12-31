@@ -169,6 +169,7 @@ dependencies = [
 [[package]]
 name = "openrecord-plugin-kit"
 version = "1.0.0-beta.1"
+source = "git+https://github.com/BuuDevOff/OpenRecord#9eedce1dbec4aea0adade446e1f1e958b74a8462"
 dependencies = [
  "serde",
  "serde_json",
