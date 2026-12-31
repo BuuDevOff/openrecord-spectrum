@@ -3,3 +3,4 @@ host-test/target/
 package/
 dist/
 *.seed
+host-test/Cargo.lock

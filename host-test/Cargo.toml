@@ -8,7 +8,7 @@ publish = false
 
 [workspace]
 
-[dependencies]
+[dev-dependencies]
 openrecord-application = { git = "https://github.com/BuuDevOff/OpenRecord" }
 openrecord-media-core = { git = "https://github.com/BuuDevOff/OpenRecord" }
 openrecord-plugins = { git = "https://github.com/BuuDevOff/OpenRecord" }
