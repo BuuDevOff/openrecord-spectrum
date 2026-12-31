@@ -6,7 +6,8 @@
 
 1. Installez le plugin et activez-le dans le Marketplace d'OpenRecord. Il
    demande deux autorisations : donner une image, et savoir de quoi un son est
-   fait. Il ne reçoit jamais le son lui-même.
+   fait. Il reçoit des niveaux, des bandes et des points de l'onde, qu'il dessine
+   et ne garde pas.
 2. Dans Production, choisissez **Ajouter une source > Plugin**, puis OR Spectrum.
 3. Le menu de la source contient les réglages. Ajoutez la source plusieurs fois
    pour montrer plusieurs sons ou plusieurs styles : chacune a ses réglages.

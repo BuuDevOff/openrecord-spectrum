@@ -30,8 +30,10 @@ then in Production choose **Add source > Plugin** and pick it in the menu of the
 source. The same menu holds the settings.
 
 It asks for two permissions: to give a picture (`video-source`) and to be told
-what a sound is made of (`audio-analysis`). It gets levels, bands and a few
-points of the wave, never the sound itself. It does not use the network.
+what a sound is made of (`audio-analysis`). It is told levels, bands and
+points of the wave, which it draws and does not keep. The wave is close to the
+sound itself, and OpenRecord says so when it asks you. It does not use the
+network.
 
 ## How it works
 

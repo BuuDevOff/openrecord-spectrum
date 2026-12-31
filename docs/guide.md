@@ -6,7 +6,8 @@
 
 1. Install the plugin and turn it on in the Marketplace of OpenRecord. It asks
    for two permissions: to give a picture, and to be told what a sound is made
-   of. It never gets the sound itself.
+   of. It is told levels, bands and points of the wave, which it draws and does
+   not keep.
 2. In Production, choose **Add source > Plugin**, then pick OR Spectrum.
 3. The menu of the source holds the settings. Add the source several times to
    show several sounds or several styles: each one has its own settings.

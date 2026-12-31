@@ -20,11 +20,19 @@
   "contact": "contact@openrecord.studio",
   "file": "or-spectrum.orplugin",
   "category": "widget",
-  "tags": ["spectrum", "audio", "music", "visualizer", "meter"],
-  "details": "Add the source to a scene and choose the sound it shows: the whole mix, a source, a bus or a track. Add it several times to show several sounds.\n\n- Ten styles: bars, horizontal bars, both mirrored, line, filled line, waveform, circle of bars, circle line, level meter\n- Eight presets, or your own: three colors, bands, thickness, roundness, glow\n- Left and right mixed, split or mirrored\n- The bass can make the picture pulse\n- A transparent background, eight sizes, 15 to 60 pictures a second\n\nOpenRecord measures the sound and tells the plugin the result: the plugin never gets the sound itself. Nothing is drawn while the sound is silent.",
+  "tags": [
+    "spectrum",
+    "audio",
+    "music",
+    "visualizer",
+    "meter"
+  ],
+  "details": "Add the source to a scene and choose the sound it shows: the whole mix, a source, a bus or a track. Add it several times to show several sounds.\n\n- Ten styles: bars, horizontal bars, both mirrored, line, filled line, waveform, circle of bars, circle line, level meter\n- Eight presets, or your own: three colors, bands, thickness, roundness, glow\n- Left and right mixed, split or mirrored\n- The bass can make the picture pulse\n- A transparent background, eight sizes, 15 to 60 pictures a second\n\nOpenRecord measures the sound and tells the plugin the result: levels, bands and points of the wave, which the plugin draws and does not keep. Nothing is drawn while the sound is silent.",
   "local_details": {
-    "fr-FR": "Ajoutez la source à une scène et choisissez le son qu'elle montre : tout le mixage, une source, un bus ou une piste. Ajoutez-la plusieurs fois pour montrer plusieurs sons.\n\n- Dix styles : barres, barres horizontales, les deux en miroir, ligne, ligne remplie, forme d'onde, cercle de barres, cercle en ligne, indicateur de niveau\n- Huit préréglages, ou le vôtre : trois couleurs, bandes, épaisseur, arrondi, halo\n- Gauche et droite mélangés, séparés ou en miroir\n- Les basses peuvent faire pulser l'image\n- Un fond transparent, huit tailles, de 15 à 60 images par seconde\n\nOpenRecord mesure le son et donne le résultat au plugin : le plugin ne reçoit jamais le son lui-même. Rien n'est dessiné tant que le son est silencieux."
+    "fr-FR": "Ajoutez la source à une scène et choisissez le son qu'elle montre : tout le mixage, une source, un bus ou une piste. Ajoutez-la plusieurs fois pour montrer plusieurs sons.\n\n- Dix styles : barres, barres horizontales, les deux en miroir, ligne, ligne remplie, forme d'onde, cercle de barres, cercle en ligne, indicateur de niveau\n- Huit préréglages, ou le vôtre : trois couleurs, bandes, épaisseur, arrondi, halo\n- Gauche et droite mélangés, séparés ou en miroir\n- Les basses peuvent faire pulser l'image\n- Un fond transparent, huit tailles, de 15 à 60 images par seconde\n\nOpenRecord mesure le son et donne le résultat au plugin : des niveaux, des bandes et des points de l'onde, que le plugin dessine et ne garde pas. Rien n'est dessiné tant que le son est silencieux."
   },
   "news": "First version.",
-  "local_news": { "fr-FR": "Première version." }
+  "local_news": {
+    "fr-FR": "Première version."
+  }
 }
