@@ -19,7 +19,7 @@ The user guide: [English](docs/guide.md), [français](docs/guide.fr.md).
 
 ## Install
 
-You need an OpenRecord with host API 0.1.4.
+Needs an OpenRecord version after 1.0.0-beta.1 (host API 0.1.4).
 
 ```sh
 or plugin add https://github.com/BuuDevOff/openrecord-spectrum

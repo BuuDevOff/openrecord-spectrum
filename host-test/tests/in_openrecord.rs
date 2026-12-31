@@ -136,6 +136,7 @@ fn it_shows_a_sound_and_its_end() {
             .iter()
             .map(|(key, value)| (key.to_string(), value.to_string()))
             .collect(),
+        place: None,
     };
     let start = Instant::now();
     let look = |what: &str, done: &dyn Fn(usize) -> bool| {
