@@ -1,0 +1,12 @@
+{
+  "format": "openrecord.plugin",
+  "version": 6,
+  "id": "studio.openrecord.spectrum",
+  "name": "OR Spectrum",
+  "plugin_version": "1.0.0",
+  "publisher": "OpenRecord",
+  "license": "MIT",
+  "kind": "media-process",
+  "host_api": "0.1.4",
+  "capabilities": ["video-source", "audio-analysis"]
+}

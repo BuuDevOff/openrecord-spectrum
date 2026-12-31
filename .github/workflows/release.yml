@@ -1,0 +1,69 @@
+# A tag such as v1.0.0 builds the plugin for each system, packs them into one
+# .orplugin file, and publishes it with the pictures of the listing.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, system: windows-x86_64, file: or-spectrum.exe }
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, system: linux-x86_64, file: or-spectrum }
+          - { os: macos-latest, target: aarch64-apple-darwin, system: macos-aarch64, file: or-spectrum }
+          - { os: macos-latest, target: x86_64-apple-darwin, system: macos-x86_64, file: or-spectrum }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup target add ${{ matrix.target }}
+      - run: cargo build --locked --release --target ${{ matrix.target }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.system }}
+          path: target/${{ matrix.target }}/release/${{ matrix.file }}
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: built
+      - name: The tag is the version of the plugin
+        run: |
+          test "v$(jq -r .plugin_version plugin.json)" = "$GITHUB_REF_NAME"
+          grep -q "^version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+          grep -q "/download/$GITHUB_REF_NAME/" openrecord-listing.json
+      - name: The packing tool, of the same version as the kit in Cargo.lock
+        run: |
+          kit="$(sed -n 's/^source = "git+https:\/\/github.com\/BuuDevOff\/OpenRecord[^#]*#\([0-9a-f]*\)"$/\1/p' Cargo.lock | head -n 1)"
+          test -n "$kit"
+          cargo install --locked --git https://github.com/BuuDevOff/OpenRecord --rev "$kit" openrecord-plugins --bin openrecord-plugin-pack
+      - name: Pack and sign
+        env:
+          PUBLISHER_SEED: ${{ secrets.PUBLISHER_SEED }}
+        run: |
+          umask 077
+          printf %s "$PUBLISHER_SEED" | base64 -d > "$RUNNER_TEMP/publisher.seed"
+          chmod +x built/*/or-spectrum
+          openrecord-plugin-pack pack plugin.json "$RUNNER_TEMP/publisher.seed" package \
+            windows-x86_64=built/windows-x86_64/or-spectrum.exe \
+            linux-x86_64=built/linux-x86_64/or-spectrum \
+            macos-aarch64=built/macos-aarch64/or-spectrum \
+            macos-x86_64=built/macos-x86_64/or-spectrum
+          rm "$RUNNER_TEMP/publisher.seed"
+          openrecord-plugin-pack one-file package or-spectrum.orplugin
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "OR Spectrum ${GITHUB_REF_NAME#v}" \
+            --notes "$(jq -r .news openrecord-listing.json)" \
+            or-spectrum.orplugin openrecord-listing.json \
+            listing/logo.png listing/banner.png listing/styles.png listing/looks.png

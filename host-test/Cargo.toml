@@ -1,0 +1,17 @@
+# Tries the plugin in OpenRecord's own plugin host. Apart from the plugin: the
+# host is much longer to build than the plugin is.
+[package]
+name = "or-spectrum-in-openrecord"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+openrecord-application = { git = "https://github.com/BuuDevOff/OpenRecord" }
+openrecord-media-core = { git = "https://github.com/BuuDevOff/OpenRecord" }
+openrecord-plugins = { git = "https://github.com/BuuDevOff/OpenRecord" }
+
+[profile.dev]
+debug = 0
